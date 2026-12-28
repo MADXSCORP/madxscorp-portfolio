@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MADXSCORP</title>
+<meta name="claude:search" content="Interactive 3D fashion and makeup portfolio for MADXSCORP. A lit concrete room with grey graffiti artwork, the name spray painted in white, black shallow water and drifting smoke. Visitors scroll a diagonal stack of frosted glass project sheets, open a project as a curved carousel with a small name tag under each image, bring one image forward over a blurred background, and drag around a curved wall of glass sheets for the about, fashion, makeup, CV and contact pages. The owner can edit everything in the page.">
+<meta name="description" content="MADXSCORP is the portfolio of Mridula (Maddy): fashion, styling and experimental makeup.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="edit.css">
+</head>
+<body data-view="home">
+<div id="site">
+
+<!-- the 3D room: artwork wall, white spray paint, light, black water -->
+<div id="fallback" aria-hidden="true">MADxSCORP</div>
+<canvas id="room" aria-hidden="true"></canvas>
+<h1 class="sr">MADXSCORP, fashion and makeup portfolio of Mridula</h1>
+
+<!-- project panels and carousel images are placed in here by script.js -->
+<main id="stage"></main>
+<!-- about, fashion, makeup, CV and contact: the poster wall -->
+<div id="cards"></div>
+<div class="smoke" id="smoke" aria-hidden="true"><i></i><i></i></div>
+
+<nav id="nav" class="fix bar" aria-label="Main">
+  <button class="tile" data-go="home" id="brand">MADXSCORP</button>
+  <button class="tile" data-go="projects">Projects</button>
+  <button class="tile" data-go="about">About</button>
+  <button class="tile" data-go="cv">CV</button>
+  <button class="tile" data-go="contact">Contact</button>
+</nav>
+<div id="tools" class="fix bar">
+  <button id="edit" class="tile" hidden>Edit site</button>
+  <button id="sound" class="tile" aria-pressed="false">Sound off</button>
+</div>
+
+<!-- home -->
+<section id="intro" class="fix on-home">
+  <p id="line"></p>
+  <button class="go" data-go="projects">See projects</button>
+</section>
+
+<!-- projects -->
+<section id="now" class="fix on-projects" aria-live="polite">
+  <h2></h2><p></p>
+  <button class="go">Open project</button>
+  <button class="tile owner" data-edit hidden>Edit projects</button>
+</section>
+<div id="mode" class="fix bar on-projects" role="group" aria-label="Layout">
+  <button class="tile" data-go="projects">Overview</button>
+  <button class="tile" data-go="index">Index</button>
+</div>
+<div id="filters" class="fix on-projects" role="group" aria-label="Filter projects"></div>
+
+<!-- one project -->
+<header id="head" class="fix on-project"><h2></h2><p class="text"></p><p class="meta"></p>
+  <button class="tile owner" data-edit hidden>Edit this project</button></header>
+<button id="back" class="fix tile on-project" data-go="projects">All projects</button>
+<button id="next" class="fix tile on-project">Next project</button>
+
+<div id="step" class="fix bar on-projects on-project">
+  <button class="tile" data-step="-1" aria-label="Previous">←</button>
+  <p aria-live="polite"></p>
+  <button class="tile" data-step="1" aria-label="Next">→</button>
+</div>
+
+<div id="tabs" class="fix on-info" role="group" aria-label="Pages"></div>
+<button id="read" class="fix go on-info">Read as a page</button>
+<!-- a page opened from the wall -->
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-label="Page"><div id="paper"><div class="in" tabindex="-1"></div></div><button class="tile" id="shut">Close</button></div>
+
+<!-- list of projects -->
+<article id="list" hidden></article>
+
+<!-- one image, brought forward -->
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Image close-up">
+  <div class="smoke" aria-hidden="true"><i></i><i></i></div>
+  <figure></figure>
+  <div class="smoke front" aria-hidden="true"><i></i></div>
+  <button class="tile" id="close">Close</button>
+  <div class="bar" id="zbar">
+    <button class="tile" data-step="-1" aria-label="Previous image">←</button>
+    <p aria-live="polite"></p>
+    <button class="tile" data-step="1" aria-label="Next image">→</button>
+  </div>
+</div>
+
+<div id="load" aria-hidden="true"></div>
+<audio id="track" src="assets/track.mp3" loop preload="none"></audio>
+
+</div>
+
+<!-- your words and pictures: content.js, replaced by #saved once you save from the page -->
+<script src="content.js"></script>
+<script type="application/json" id="saved">null</script>
+<script src="room.js"></script>
+<script src="script.js"></script>
+<script src="edit.js"></script>
+</body>
+</html>

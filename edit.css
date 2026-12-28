@@ -1,0 +1,31 @@
+/* The owner's editor. Visitors never see this. */
+#editor{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:60;background:#1b1814;color:var(--bone);display:flex;flex-direction:column;border-left:1px solid var(--line);font-size:15px}
+#editor header,#editor footer{padding:12px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#editor header b{font-size:20px;margin-right:auto}
+#editor footer{border-top:1px solid var(--line)}#editor footer p{flex:1 1 100%;font-size:14px;color:var(--dim)}
+#etabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 16px 12px;border-bottom:1px solid var(--line)}
+#eform{overflow:auto;flex:1;padding:16px;overscroll-behavior:contain}
+#eform label{display:block;margin-bottom:14px;font-size:14px;color:var(--dim)}
+#eform input[type=text],#eform textarea{display:block;width:100%;margin-top:5px;min-height:44px;padding:9px 11px;border-radius:4px;border:1px solid #655b4a;background:var(--black);color:var(--bone);font:16px/1.45 Archivo,sans-serif}
+#eform textarea{min-height:104px;resize:vertical}
+#eform h3{font-size:20px;line-height:1.1;margin:24px 0 10px}
+#eform .note{font-size:14px;color:var(--dim);margin-bottom:12px}
+.mini{min-width:44px;min-height:44px;border-radius:4px;background:#3a342b;text-align:center;font-size:14px;padding:0 12px}.mini:hover{background:#5d5342}
+.main{min-height:44px;border-radius:5px;background:var(--bone);color:var(--black);padding:0 18px;font-weight:600}.main:disabled{opacity:.45;cursor:default}
+.eit{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.eit img{width:44px;height:56px;object-fit:cover}.eit button:first-of-type{flex:1;min-height:44px}
+.epic{display:grid;grid-template-columns:72px 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.epic img{width:72px;height:96px;object-fit:cover}.epic label{margin:0!important}.erow{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+#eform .edrop{display:grid;place-items:center;min-height:88px;border:1px dashed var(--dim);border-radius:4px;text-align:center;cursor:pointer;padding:12px;color:var(--bone)}
+#eform .edrop:hover,#eform .edrop.on{background:#3a342b}
+.elink{display:inline-flex;align-items:center;text-decoration:none}
+#eform .echeck{display:flex;gap:10px;align-items:center;min-height:44px;margin:10px 0 0;color:var(--bone)}.echeck input{width:20px;height:20px;accent-color:var(--bone)}
+.etodo{margin:0 0 8px;padding-left:18px;color:var(--bone)}.etodo li{padding:3px 0}
+#eform b{overflow-wrap:anywhere}
+.ebox{border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:12px}
+@media(min-width:1000px){ /* the page moves over so you can see your changes */
+ .editing #cards,.editing #stage,.editing #sheet{right:460px}.editing #paper{width:min(620px,calc(100vw - 510px))}
+ .editing #head,.editing #step{left:calc(50% - 230px)}.editing #head{width:min(680px,calc(100vw - 500px))}
+ .editing #next,.editing #filters,.editing #tabs{right:calc(460px + var(--gap))}
+ .editing #tools{display:none}
+}
